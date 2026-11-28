@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: 32 33 36;
+    --canvas: 248 250 253;
+    --surface: 255 255 255;
+    color-scheme: light;
+  }
+  .dark {
+    --ink: 232 234 237;
+    --canvas: 18 20 24;
+    --surface: 30 33 39;
+    color-scheme: dark;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/50 ring-offset-1;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-ink/10 bg-surface shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           px-4 py-2.5 text-sm font-semibold transition
+           active:scale-[.98] disabled:pointer-events-none
+           disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-accent {
+    @apply btn bg-white text-brand-700 hover:bg-brand-50;
+  }
+  .btn-soft {
+    @apply btn border border-ink/15 bg-surface text-brand-700
+           hover:bg-brand-50;
+  }
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-700;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink/15 bg-surface px-3.5 py-2.5
+           text-sm placeholder:text-ink/40 transition
+           focus:border-brand-500 focus:outline-none
+           focus:ring-2 focus:ring-brand-500/25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Dark-mode remaps for tinted utilities used across the app */
+.dark .bg-brand-50      { background-color: rgb(66 133 244 / .14); }
+.dark .bg-brand-100     { background-color: rgb(66 133 244 / .24); }
+.dark .text-brand-700,
+.dark .text-brand-600   { color: #8ab4f8; }
+.dark .text-brand-900   { color: #aecbfa; }
+.dark .hover\:bg-brand-50:hover { background-color: rgb(66 133 244 / .14); }
+.dark .bg-saffron-100   { background-color: rgb(251 188 4 / .16); }
+.dark .bg-emerald-50    { background-color: rgb(52 168 83 / .16); }
+.dark .bg-emerald-100   { background-color: rgb(52 168 83 / .24); }
+.dark .bg-rose-50       { background-color: rgb(234 67 53 / .16); }
+.dark .bg-rose-100      { background-color: rgb(234 67 53 / .24); }
+.dark .bg-sky-100       { background-color: rgb(56 189 248 / .18); }
+.dark .text-amber-900,
+.dark .text-amber-800,
+.dark .text-amber-600   { color: #fcd34d; }
+.dark .text-emerald-900,
+.dark .text-emerald-800,
+.dark .text-emerald-700,
+.dark .text-emerald-600,
+.dark .text-emerald-800\/70 { color: #6ee7b7; }
+.dark .text-rose-900,
+.dark .text-rose-800,
+.dark .text-rose-700    { color: #fda4af; }
+.dark .text-sky-900     { color: #7dd3fc; }
+.dark .btn-soft         { color: #8ab4f8; }
+.dark .btn-accent       { background-color: rgb(var(--surface)); color: #8ab4f8; }
+.dark .shadow-card      { box-shadow: 0 1px 2px rgb(0 0 0 / .4); }
+.dark .bg-ink           { background-color: #3c4043; color: #fff; }
+.dark .bg-ink\/5        { background-color: rgb(255 255 255 / .06); }
+.dark .bg-ink\/10       { background-color: rgb(255 255 255 / .12); }
+.dark .bg-ink\/20       { background-color: rgb(255 255 255 / .2); }
+.dark .bg-ink\/50,
+.dark .bg-ink\/55       { background-color: rgb(0 0 0 / .65); }
+
+body, .card, .input { transition: background-color .2s, border-color .2s, color .2s; }
