@@ -63,8 +63,20 @@ joineazy/
 
 ## 📸 Screenshots
 
-Login, student dashboard, course page, assignment page, professor dashboard and
-assignment status page.
+### **Login**  :
+<img width="1826" height="967" alt="Screenshot (193)" src="https://github.com/user-attachments/assets/2220ee95-1a8a-4bd6-9876-3d9a497d6f98" />
+
+### **Student Dashboard**  :
+<img width="1896" height="902" alt="Screenshot (195)" src="https://github.com/user-attachments/assets/7f9806bc-3328-47c4-a414-10fa72adecac" />
+
+### **Course Page**  :
+<img width="1892" height="906" alt="Screenshot (194)" src="https://github.com/user-attachments/assets/e725f37f-e5c7-4e87-9776-4766cc2f3e38" />
+
+### **Assignment Page**  :
+<img width="1889" height="903" alt="Screenshot (196)" src="https://github.com/user-attachments/assets/76833825-0a35-44e5-827f-a3612cc99cc7" />
+
+### **Professor Dashboard  :
+<img width="1896" height="893" alt="Screenshot (197)" src="https://github.com/user-attachments/assets/a3a868ee-5b9a-4c32-8115-604293a52674" />
 
 ## Running locally
 
@@ -111,54 +123,6 @@ Runs on `http://localhost:5173`. The dev server forwards `/api` to the backend.
 | Professor (other course) | prof2@joineazy.com | admin123 |
 
 The **Reset demo data** button in the sidebar restores the original data.
-
-## 🗄️ Database schema
-
-```mermaid
-erDiagram
-  users ||--o{ courses : "teaches (professor_id)"
-  users ||--o{ enrollments : "enrolls"
-  courses ||--o{ enrollments : "has"
-  courses ||--o{ groups : "has"
-  courses ||--o{ assignments : "has"
-  groups ||--o{ group_members : "has"
-  users ||--o{ group_members : "joins"
-  groups ||--o{ group_invites : "invites"
-  assignments ||--o{ assignment_groups : "targets"
-  groups ||--o{ assignment_groups : "assigned"
-  assignments ||--o{ submissions : "receives"
-  users ||--o{ submissions : "individual"
-  groups ||--o{ submissions : "group"
-```
-
-| Table | Purpose |
-|---|---|
-| `users` | Students and professors (`role`), hashed password |
-| `courses` | Code, name, description, the professor who teaches it |
-| `enrollments` | Which students are in which course |
-| `groups` | Group name and leader, **inside one course** |
-| `group_members` | Membership (`active` / `former` for rejoin). One active group per student per course (unique index) |
-| `group_invites` | Email invites for people who have not registered yet |
-| `assignments` | Belongs to a course; `submission_type` = individual or group; `target` = all or specific groups |
-| `assignment_groups` | Which groups a group assignment is for |
-| `submissions` | The acknowledgment record: `user_id` for individual work, `group_id` for group work, plus who confirmed and when |
-
-Key constraints:
-- `submissions` must have **either** `user_id` **or** `group_id` (CHECK), and each is unique per assignment, so nobody can acknowledge twice.
-- A group submission is one row owned by the group, so **it automatically shows for every member**.
-
-## Architecture
-
-```
-Browser (React)  --/api + JWT-->  Express (auth, roles, rules)  --SQL-->  PostgreSQL
-```
-
-1. React sends `Authorization: Bearer <token>` with every request.
-2. Express verifies the token, checks the role, and applies the rules (leader-only
-   acknowledgment, one group per course, professors only see their own courses).
-3. PostgreSQL stores the data; constraints back the rules up.
-4. Login returns the token, the user and a `redirectTo` path (`/admin` or
-   `/dashboard`) so each role lands on the right screen.
 
 ## API reference
 
